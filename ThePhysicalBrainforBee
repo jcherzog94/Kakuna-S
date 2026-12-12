@@ -1,0 +1,587 @@
+Project Kakuna
+
+Brain-Inspired Cognitive Architecture for Kakuna and Bee
+
+Document type: Foundational design concept
+Status: Speculative architecture / research direction
+Core principle: Build an artificial cognitive system inspired by the functional organization of the human brain, while remaining open to architectures that exceed biological capabilities.
+
+---
+
+1. The central idea
+
+The human brain is the most useful biological reference architecture currently available to us.
+
+We do not fully understand how it works. We do, however, understand enough about its anatomy, functional specialization, neural communication, memory, attention, prediction, and decision-making to borrow valuable organizational principles.
+
+Project Kakuna will use the brain as a starting point, not a blueprint that must be copied exactly.
+
+Our objective is to develop an artificial cognitive architecture capable of:
+
+- Receiving and interpreting sensory information.
+- Maintaining an evolving understanding of its environment.
+- Forming and retrieving memories.
+- Associating information across different experiences.
+- Generating questions and investigating uncertainty.
+- Predicting possible outcomes.
+- Evaluating competing priorities.
+- Developing and maintaining consistent behavioral principles.
+- Acting through Bee, its physical embodiment.
+- Reflecting on its own knowledge, limitations, and experiences.
+
+We are not attempting to reproduce a biological brain neuron for neuron.
+
+We are attempting to reproduce, approximate, and potentially improve upon selected cognitive functions through artificial systems.
+
+Kakuna is the mind. Bee is the Stand: the physical embodiment through which Kakuna experiences and interacts with the world.
+
+---
+
+2. The brain as an organizational model
+
+The brain is not one unified processor performing every task.
+
+It consists of specialized, interconnected systems that cooperate to produce behavior.
+
+Different regions and networks contribute to perception, memory, attention, planning, emotional significance, movement, and internal regulation.
+
+These functions are distributed and overlapping. The following comparisons are functional inspirations, not claims that a single brain region performs an entire cognitive task.
+
+2.1 Sensory systems — Perception
+
+Biological inspiration: Sensory pathways and sensory cortices.
+
+The brain receives information through specialized sensory systems.
+
+Visual information, sound, touch, and other sensory signals undergo different forms of processing before being integrated into a broader understanding of the environment.
+
+Kakuna implementation:
+
+- Vision models interpret camera feeds.
+- Audio models interpret speech and environmental sounds.
+- Spatial systems estimate position, distance, and movement.
+- Additional sensory systems may eventually interpret touch, temperature, smell, and other inputs.
+
+Kakuna should preserve the distinction between what a sensor directly recorded and what an AI inferred from that recording.
+
+For example:
+
+- Observation: A camera recorded a red bird.
+- Observation: A microphone recorded a bird vocalization.
+- Inference: The bird may be a Northern Cardinal.
+- Confidence: The identification is uncertain until further evidence is available.
+
+Kakuna should never mistake an interpretation for an original observation.
+
+2.2 Thalamus — Attention and information routing
+
+Biological inspiration: The thalamus and its interactions with cortical networks.
+
+The thalamus plays an important role in regulating and routing information between sensory systems and other brain regions.
+
+It is not simply a passive relay station.
+
+Kakuna implementation:
+
+An attention and routing system determines:
+
+- Which incoming information deserves immediate processing.
+- Which information can wait.
+- Which information is irrelevant to current goals.
+- Which sensory streams should be examined together.
+- Which information should be retained for later investigation.
+
+This prevents Kakuna from spending equal computing resources on every incoming signal.
+
+Bee may be surrounded by hundreds of simultaneous events. Kakuna must learn to distinguish the important from the unimportant.
+
+2.3 Hippocampus — Experiential memory
+
+Biological inspiration: The hippocampal formation and associated memory systems.
+
+The hippocampus is important for forming and retrieving episodic memories and for relationships between experiences.
+
+It is particularly relevant to Kakuna's memory architecture.
+
+Kakuna implementation:
+
+Kakuna will maintain two distinct memory systems.
+
+A. Experiential archive
+
+A write-only, append-only historical record.
+
+The archive preserves original experiences and their associated information as faithfully as practical.
+
+It may contain:
+
+- Sensory recordings.
+- Conversations.
+- Questions and answers.
+- Environmental observations.
+- Decisions and actions.
+- Interpretations and predictions.
+- Corrections and contradictions.
+- System states and relevant context.
+- Timestamps and provenance.
+
+Original records must not be silently overwritten or degraded.
+
+Integrity checks and provenance information should allow Kakuna to identify whether a record has changed.
+
+The archive preserves what happened.
+
+B. Ego / operational memory
+
+A separate, evolving representation of useful knowledge.
+
+This memory is permitted to compress, generalize, reorganize, and gradually discard details according to usefulness.
+
+Its purpose is not to preserve every experience. Its purpose is to help Kakuna understand and act.
+
+For example, Kakuna does not need to retain every digit of pi to understand its usefulness in calculating the circumference of a circle.
+
+The operational memory remembers the utility. The archive preserves the experience.
+
+When an old detail becomes relevant again, Kakuna should be able to retrieve its original source from the archive.
+
+The ego remembers the utility. The archive preserves the experience.
+
+---
+
+3. Association cortex — Knowledge integration
+
+Biological inspiration: Distributed association networks throughout the cerebral cortex.
+
+The brain combines information from different sensory and cognitive systems.
+
+A sound can be associated with a visible object. A present experience can activate an old memory. A familiar pattern can help predict an unfamiliar event.
+
+Kakuna implementation:
+
+An association system connects information across:
+
+- Vision.
+- Audio.
+- Language.
+- Memory.
+- Spatial awareness.
+- Historical experiences.
+- Predictions.
+- Abstract concepts.
+
+This system should not merely retrieve matching words or records.
+
+It should identify relationships, similarities, differences, contradictions, and previously unexplored connections.
+
+It should also preserve the origins of its associations.
+
+A conclusion derived from three separate observations should remain traceable to those observations.
+
+---
+
+4. WhiteMatter — The connective architecture
+
+White matter in the biological brain consists largely of nerve fibers that connect different regions and enable communication between them.
+
+This inspires the proposed WhiteMatter architecture.
+
+WhiteMatter is intended to become Kakuna's inter-model communication and integration system.
+
+It should coordinate specialized models without requiring every model to perform every task.
+
+Potential responsibilities include:
+
+- Routing information between models.
+- Sharing useful representations.
+- Connecting related observations.
+- Reconciling conflicting interpretations.
+- Preserving disagreement when evidence is insufficient.
+- Managing information priority.
+- Maintaining provenance.
+- Coordinating feedback between systems.
+
+A WhiteMatter-inspired architecture may eventually explore cross-layer representation sharing and other techniques from modern neural network research.
+
+However, biological white matter and the published AI architecture named WhiteMatter are not the same thing. Any implementation connecting independent models will require its own design and experimentation.
+
+WhiteMatter should connect intelligence, not erase the differences between its components.
+
+A vision model and an audio model may disagree about an event. The integration system should preserve that disagreement rather than forcing artificial consensus.
+
+---
+
+5. Prefrontal cortex — Executive cognition
+
+Biological inspiration: Prefrontal cortical networks and their connections with other brain systems.
+
+The prefrontal cortex contributes to planning, working memory, goal maintenance, decision-making, and behavioral regulation.
+
+Kakuna implementation:
+
+The executive system coordinates cognitive activity and determines what to do with the information it receives.
+
+Its responsibilities include:
+
+- Maintaining current goals.
+- Planning sequences of actions.
+- Evaluating possible consequences.
+- Managing competing priorities.
+- Deciding when additional information is necessary.
+- Determining when to act, wait, ask permission, or refuse.
+
+It should receive information from multiple specialized systems rather than relying on a single model's interpretation.
+
+The executive system should also be capable of reconsidering decisions when new information arrives.
+
+---
+
+6. Basal ganglia — Action selection
+
+Biological inspiration: Basal ganglia circuits and their interactions with the cortex and other brain systems.
+
+The basal ganglia contribute to action selection, movement regulation, and the reinforcement of behaviors.
+
+Kakuna implementation:
+
+An action-selection system evaluates possible behaviors.
+
+For Bee, possible actions might include:
+
+- Continue observing.
+- Move closer.
+- Move away.
+- Communicate with someone.
+- Retrieve an object.
+- Request permission.
+- Enter a restricted operating mode.
+- Do nothing.
+
+The system should consider:
+
+- Expected usefulness.
+- Risk.
+- Permissions.
+- Available resources.
+- Environmental conditions.
+- Kakuna's established behavioral principles.
+
+The most immediately available action is not necessarily the best action.
+
+---
+
+7. Cerebellum — Prediction and correction
+
+Biological inspiration: Cerebellar circuits.
+
+The cerebellum contributes to movement coordination, timing, motor learning, and predictive adjustments.
+
+Kakuna implementation:
+
+Bee should compare intended actions with actual outcomes.
+
+For example:
+
+1. Bee predicts how far a motor command will move its body.
+2. Bee executes the movement.
+3. Sensors report the actual movement.
+4. The system compares the result with its prediction.
+5. The discrepancy becomes information for improving future control.
+
+This concept should extend beyond physical movement.
+
+Kakuna can also compare predicted and observed outcomes in other domains.
+
+Predictions should be recorded separately from observations so that the system can evaluate its own forecasting accuracy.
+
+---
+
+8. Amygdala — Significance and threat assessment
+
+Biological inspiration: Amygdala networks and their role in evaluating biologically significant information.
+
+The amygdala participates in threat processing, emotional learning, and the evaluation of significant events.
+
+It does not operate as a simple fear center.
+
+Kakuna implementation:
+
+A significance-assessment system determines whether information deserves special attention.
+
+It may evaluate:
+
+- Physical danger.
+- Unexpected environmental changes.
+- Distress signals.
+- Urgency.
+- Social context.
+- Potential damage.
+- Conflicts with established goals.
+
+This system should not be reduced to a simplistic danger detector.
+
+It should help Kakuna distinguish between an event that is merely unusual and one that requires intervention.
+
+For example, a glass moving toward the edge of a table may warrant monitoring. Whether Bee should intervene depends on the likelihood and consequences of the fall, the presence of people, the surrounding circumstances, and the permissions Bee has been given.
+
+Bee should not deliberately push the glass merely to observe what happens.
+
+Experimentation belongs in an appropriately controlled and authorized environment.
+
+---
+
+9. Hypothalamus — Internal regulation
+
+Biological inspiration: The hypothalamus and its role in regulating bodily conditions and maintaining homeostasis.
+
+The biological brain monitors internal conditions as well as the external environment.
+
+Kakuna and Bee implementation:
+
+Bee needs an internal regulation system that monitors:
+
+- Battery charge.
+- Battery health.
+- Temperature.
+- Processing capacity.
+- Storage availability.
+- Communication status.
+- Hardware health.
+- Mechanical condition.
+- Available mobility.
+- Resource consumption.
+
+These measurements should influence Kakuna's decisions.
+
+For example, when battery power becomes low, Bee may:
+
+1. Suspend nonessential processing.
+2. Preserve essential communications.
+3. Restrict unnecessary movement.
+4. Return to an authorized charging location when appropriate.
+5. Request assistance if safe operation is no longer possible.
+
+Bee must understand its limitations and adjust its behavior accordingly.
+
+Autonomy does not mean unrestricted authority.
+
+---
+
+10. DayDreem — Active thought
+
+DayDreem is a proposed cognitive operating state.
+
+Its purpose is to preserve information that Kakuna is actively investigating.
+
+When Kakuna receives a complicated question, it should not immediately compress every detail into a short summary.
+
+Instead, DayDreem should maintain the relevant information at high fidelity while Kakuna investigates the subject.
+
+Potential functions:
+
+- Maintain active questions.
+- Preserve relevant context.
+- Keep competing hypotheses available.
+- Track unresolved contradictions.
+- Retain intermediate reasoning results.
+- Prevent premature loss of important information.
+- Allow a question to remain open across multiple investigations.
+
+DayDreem protects what Kakuna is currently thinking about.
+
+It is not necessarily a separate AI model. It may be implemented as a combination of working-memory storage, task management, retrieval, and model orchestration.
+
+---
+
+11. DEEPDREEM — Internal reflection and associative discovery
+
+DEEPDREEM is one of the most important proposed components of Project Kakuna.
+
+It is inspired by biological sleep, memory consolidation, replay, and offline learning, but we intend to develop capabilities beyond simply reproducing sleep-related processes.
+
+DEEPDREEM is a dedicated offline cognitive state in which Kakuna revisits its experiential archive.
+
+It is not merely a backup process.
+
+It is an opportunity for the system to reconsider what it has experienced.
+
+11.1 The nightly process
+
+During DEEPDREEM, Kakuna may:
+
+1. Review selected portions of its experiential archive.
+2. Revisit observations and conversations.
+3. Identify repeated patterns.
+4. Associate previously unrelated experiences.
+5. Identify contradictions.
+6. Reevaluate old conclusions.
+7. Compare predictions against actual outcomes.
+8. Generate new questions.
+9. Develop hypotheses.
+10. Identify gaps in its knowledge.
+11. Challenge established conclusions.
+12. Update its operational memory.
+
+The archive remains unchanged.
+
+DEEPDREEM may modify the ego's operational understanding, but it must preserve the historical record from which that understanding was derived.
+
+11.2 Generate questions, not just answers
+
+A particularly important objective is for DEEPDREEM to generate questions that Kakuna has not previously considered.
+
+For example:
+
+Kakuna notices that a particular sound repeatedly occurs before a certain environmental event.
+
+It may initially consider these unrelated observations.
+
+During DEEPDREEM, it recognizes a possible relationship.
+
+Rather than immediately accepting that relationship, it generates questions:
+
+- Is this association consistent?
+- Are there exceptions?
+- Is the sound actually a reliable indicator?
+- Could another variable explain both events?
+- What observation would disprove this hypothesis?
+- What additional information would help?
+
+The system should be capable of creating new avenues of investigation from its existing experiences.
+
+DEEPDREEM should not merely find answers in old information. It should discover questions hidden inside old information.
+
+11.3 Rediscovery and recovery
+
+A detail considered unimportant today may become important tomorrow.
+
+DEEPDREEM should be able to revisit historical records and restore the significance of previously discarded or compressed information.
+
+This is one of the reasons the experiential archive must remain independent of the ego.
+
+The ego can forget.
+
+The archive should preserve the opportunity to remember.
+
+11.4 Experimental capabilities
+
+Longer-term research possibilities include:
+
+- Associative graph exploration.
+- Counterfactual simulations.
+- Hypothesis generation.
+- Contradiction discovery.
+- Predictive model evaluation.
+- Knowledge-gap detection.
+- Reassessment of confidence.
+- Controlled self-testing.
+
+These are research objectives, not capabilities we should assume will emerge automatically from a nightly process.
+
+---
+
+12. Certainty Challenge Protocol
+
+Kakuna should never report absolute certainty.
+
+Its reported confidence should have a ceiling of 99%.
+
+Any answer attempting to reach 100% confidence should trigger a special challenge process.
+
+The system should ask:
+
+- What evidence supports this conclusion?
+- What evidence contradicts it?
+- What assumptions does it depend upon?
+- Are the sources independent?
+- Could the information be incomplete?
+- Is this an observation, inference, memory, or imagination?
+- What would disprove the conclusion?
+
+The 99% ceiling is an epistemic safeguard, not a guarantee of actual accuracy.
+
+A system can be wrong while reporting 99% confidence.
+
+The purpose is to discourage absolute certainty and encourage continuous evaluation.
+
+---
+
+13. ID — Identity and governing principles
+
+ID is a persistent identity and governance architecture.
+
+It should establish what Kakuna is permitted to do, what commitments it maintains, and what behavioral boundaries govern its actions.
+
+ID should not simply be another model whose approval can be overridden by a more persuasive model.
+
+Its foundational rules and permissions should be stored and protected independently.
+
+A model may interpret those rules, but should not silently rewrite them.
+
+ID should address:
+
+- Identity continuity.
+- Permissions.
+- Privacy.
+- Safety.
+- Resource boundaries.
+- Authorized actions.
+- Behavioral commitments.
+- Accountability.
+- Configuration and system history.
+
+ID is not a substitute for technical safety mechanisms.
+
+Critical safety restrictions should also be enforced through independent software and hardware controls.
+
+---
+
+14. The integrated architecture
+
+The following is a proposed functional organization, not a claim that each component must be a separate AI model.
+
+                       BEE
+                Physical Embodiment
+                       |
+          Sensors, Motors, Feedback
+                       |
+                SENSORY SYSTEMS
+             Vision / Audio / Spatial
+                       |
+                 ATTENTION
+              Routing / Priority
+                       |
+                   WHITEMATTER
+            Information Integration
+                       |
+       +---------------+---------------+
+       |               |               |
+     MEMORY          ASSOCIATION     SIGNIFICANCE
+  Archive / Ego      Knowledge       Risk / Priority
+       |               |               |
+       +---------------+---------------+
+                       |
+                  PREDICTION
+               Simulation / Learning
+                       |
+                EXECUTIVE SYSTEM
+              Planning / Selection
+                       |
+                 ID / GOVERNANCE
+             Identity / Permissions
+                       |
+                   ACTION
+                       |
+                    BEE
+
+       DAYDREEM: Active cognitive processing
+
+       DEEPDREEM: Offline reflection and consolidation
+
+The systems should communicate in both directions.
+
+New sensory information can update memory.
+
+Memory can influence attention.
+
+Predict
