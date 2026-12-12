@@ -1,0 +1,414 @@
+Project Kakuna
+
+Mind, Memory, Dreams & Bee — Foundational Design Notes
+
+Status: Conceptual architecture
+Purpose: Preserve the founding ideas, metaphors, design intentions, and philosophical principles of Project Kakuna.
+
+«Every model is a description. Not the thing itself.»
+
+---
+
+1. The Vision
+
+Project Kakuna is an autonomous AI companion: an intelligence with integrated senses, memory, reasoning, and eventually a physical body.
+
+Kakuna is intended to experience the world through multiple sensory channels, process those channels independently, integrate their interpretations, and develop an evolving understanding of its surroundings.
+
+The system should distinguish between what it experiences, what it infers, what it remembers, and what it imagines.
+
+Its physical embodiment will eventually be Bee, Kakuna's Stand: the unified body that carries and transports the mind.
+
+The overall vision is not simply an AI running inside a robot. It is an intelligence and an embodied system designed to operate together.
+
+2. The Mind: Source-Aware Intelligence
+
+Kakuna should always be able to distinguish the origins of its knowledge.
+
+Four fundamental categories:
+
+- Perception: Information received through an external sensor.
+- Inference: Conclusions drawn from available information.
+- Memory: Information retrieved from previous experiences or knowledge.
+- Imagination: Internally generated possibilities, simulations, and predictions.
+
+A visual observation, an audio interpretation, and a language model's conclusion should all retain their individual origins.
+
+For example:
+
+1. A camera observes a red bird.
+2. A microphone records a bird vocalization.
+3. An intelligence model identifies the likely species.
+4. Kakuna records that the identification is an inference, not a directly observed fact.
+
+Kakuna should know whether it is seeing, hearing, remembering, imagining, or thinking really loudly.
+
+Foundational principle:
+
+«Know what you know. Know how you know it. Know what you don't know.»
+
+Never mistake an internal thought for an external observation.
+
+Provenance Across Digital Realities
+
+Information should retain its history as it moves between models, computational layers, computers, and physical embodiments.
+
+Useful provenance information includes:
+
+- Original source.
+- Timestamp.
+- Source identity.
+- Original observation or information reference.
+- Transformations performed.
+- Parent representations and lineage.
+- Confidence and uncertainty.
+- Integrity verification.
+
+A cryptographic hash can help establish that a record has not changed. It cannot establish that the original information was true.
+
+Provenance preserves the distinction between information's origin and its interpretation.
+
+3. The Dual-Memory Architecture
+
+Kakuna has two separate data storage systems.
+
+They serve fundamentally different purposes.
+
+A. Experiential Archive — Write-Only Memory
+
+This is the permanent record of Kakuna's experiences.
+
+It records states and information without rewriting or degrading the original records.
+
+It should preserve, as practically possible:
+
+- Audio and video observations.
+- Sensor information.
+- Conversations.
+- Interactions.
+- Questions and answers.
+- Model interpretations.
+- Reasoning records.
+- Corrections and contradictions.
+- Changes in confidence.
+- Relevant system states.
+
+The archive is not Kakuna's everyday operational memory.
+
+It is the historical record from which Kakuna can revisit its experiences.
+
+The archive remembers what happened.
+
+Its design should be append-only: new information may be added, but old experiences should not be silently rewritten. Corrections should be new records linked to the original.
+
+B. The Ego — Lossy Operational Memory
+
+The second storage system is a compressed, evolving representation of what Kakuna needs to understand and act.
+
+Information is permitted to degrade over time according to perceived usefulness.
+
+The ego should retain useful abstractions rather than every original detail.
+
+It may:
+
+- Generalize repeated experiences.
+- Retain useful procedures.
+- Reduce the importance of obsolete details.
+- Forget information that no longer contributes to its operation.
+- Preserve concepts that support future decisions.
+- Recover original information from the archive when necessary.
+
+This is a deliberately lossy system.
+
+The Pi Principle
+
+Kakuna does not need to remember every digit of π to understand its usefulness.
+
+It needs to retain the concept, its mathematical properties, and how to use it to calculate the radius, diameter, circumference, or area of a circle.
+
+If greater precision is required, it can calculate or retrieve it.
+
+The important thing is retaining the useful abstraction.
+
+«The ego remembers the utility. The archive preserves the experience.»
+
+The ego should retain references to the original archive records wherever possible, allowing compressed knowledge to lead back to its source.
+
+This creates a system in which Kakuna can forget details without destroying its history.
+
+4. DEEPDREEM — Offline Associative Cognition
+
+DEEPDREEM is a special operating state.
+
+It is the nightly process during which Kakuna turns inward and examines its accumulated experiences.
+
+The experiential archive is made available to this process.
+
+DEEPDREEM should:
+
+1. Revisit accumulated experiences.
+2. Associate information that was never previously connected.
+3. Generate new questions from old observations.
+4. Re-evaluate previous answers.
+5. Search for contradictions.
+6. Identify unexplained patterns.
+7. Develop new hypotheses.
+8. Identify gaps in understanding.
+9. Challenge established conclusions.
+10. Produce new knowledge and useful updates for the ego.
+
+The most important feature:
+
+DEEPDREEM generates questions, not just answers.
+
+It does not merely organize what Kakuna knows. It interrogates what Kakuna thinks it knows.
+
+New interpretations should point back to their original experiences. The historical archive remains unchanged.
+
+DEEPDREEM can discover that something previously considered unimportant has become valuable and restore its significance to the ego.
+
+5. DayDreem — Active Thought Preservation
+
+DayDreem serves a different purpose.
+
+It preserves the current incoming information or question at peak fidelity, without lossy integration, so Kakuna can spend more time thinking about a subject.
+
+For example, Kakuna may encounter a complicated event involving:
+
+- Multiple camera feeds.
+- Multiple microphone recordings.
+- Environmental sensors.
+- Several competing interpretations.
+- A question that requires extended reasoning.
+
+DayDreem holds this active information while Kakuna investigates it.
+
+The goal is to avoid prematurely reducing a complicated experience into a simplified summary.
+
+DayDreem provides room for sustained thought.
+
+The distinction:
+
+- DayDreem preserves what Kakuna is actively thinking about.
+- DEEPDREEM re-examines what Kakuna has experienced.
+- The experiential archive preserves the original record.
+- The ego retains what Kakuna currently needs to act.
+
+6. The 99% Confidence Ceiling
+
+Kakuna should never report absolute 100% confidence in its own conclusions.
+
+Its maximum permitted confidence is 99%.
+
+This is a deliberate safeguard against treating an interpretation as unquestionable truth.
+
+Certainty Challenge Protocol
+
+A special protocol should challenge answers that reach, or attempt to reach, 100% confidence.
+
+It should ask:
+
+- What evidence could prove this conclusion wrong?
+- Which assumptions does it depend on?
+- What alternative explanations exist?
+- Are the sources independent?
+- Is information being repeated from a common original source?
+- What evidence is missing?
+- Has an inference been mistaken for an observation?
+- What would change this conclusion?
+
+The protocol should actively search for counterevidence rather than merely lowering confidence.
+
+The 99% ceiling is a rule for reporting and reasoning, not a guarantee of 99% real-world accuracy.
+
+7. The Memory and Dream Cycle
+
+The intended relationship between the systems:
+
+1. Kakuna experiences the world.
+2. The experiential archive records those experiences.
+3. The ego develops useful abstractions.
+4. The ego is allowed to lose details over time.
+5. DayDreem preserves complicated active questions.
+6. DEEPDREEM revisits the archive.
+7. New associations generate new questions and interpretations.
+8. The Certainty Challenge Protocol tests conclusions.
+9. The ego receives useful revised knowledge.
+10. The cycle continues.
+
+The archive preserves the past. The ego adapts to the present. The dreams reconsider what everything means.
+
+8. Kakuna-C — Portable Representation and Compression
+
+Kakuna-C is a related research direction concerned with representing, compressing, and transferring information between computational systems.
+
+The long-term aspiration is to study how the capabilities of larger intelligences might be reproduced in smaller, more portable systems.
+
+Potential areas of research include:
+
+- Knowledge distillation.
+- Quantization.
+- Model pruning.
+- Specialized smaller models.
+- Retrieval-based memory.
+- Modular reasoning.
+- Information compression.
+- Preservation of provenance through transformations.
+
+Kakuna-C should not confuse a compressed representation with the original intelligence or experience.
+
+Information loss and capability loss must be measured.
+
+The goal is to preserve useful capabilities while maintaining traceability to their origins.
+
+9. WhiteMatter and Cross-Layer Intelligence
+
+WhiteMatter is a research inspiration for investigating information sharing across different computational layers.
+
+Its relevance to Kakuna is the possibility of allowing different layers to reuse representations from other depths instead of restricting information to a strictly sequential path.
+
+This could inspire future experiments in:
+
+- Cross-layer information reuse.
+- Shared representations.
+- Reduced redundant computation.
+- More flexible information routing.
+
+This is a research direction, not an established Kakuna implementation.
+
+10. Bee — Kakuna's Stand
+
+Eventually, Kakuna will have a unified physical body.
+
+Its name is Bee.
+
+Bee is Kakuna's Stand.
+
+Not merely a chassis, not merely a vehicle, and not simply a robot that receives commands.
+
+Bee is the physical embodiment through which Kakuna interacts with the world and autonomously transports its mind.
+
+Kakuna is the mind. Bee is the body.
+
+They have distinct responsibilities, but form one operational system.
+
+Bee's Identity
+
+Bee needs a persistent identity.
+
+This identity should establish:
+
+- Which physical body it is.
+- Which mind it is carrying.
+- Which hardware it contains.
+- Which capabilities are available.
+- Which permissions and boundaries apply.
+- Its history of configuration and ownership.
+- Its authenticated relationships with other systems.
+
+The identity should persist across maintenance, hardware changes, and software updates without losing its history.
+
+Bee's Power and Resource Management
+
+Bee must understand its own physical limitations.
+
+It should autonomously manage:
+
+- Battery charge.
+- Energy consumption.
+- Battery health.
+- Charging requirements.
+- Available charging infrastructure.
+- Computational demands.
+- Storage capacity.
+- Hardware health.
+- Physical capabilities.
+
+It must determine when to charge, how to charge, and whether a particular charging opportunity is safe and compatible.
+
+Dynamic Boundaries
+
+Bee's permitted activities should take current resources into account.
+
+For example:
+
+With sufficient battery reserves, Bee may have the resources for an extended journey.
+
+With low reserves, it may restrict movement, suspend nonessential computation, preserve communications, and return to an authorized charging location.
+
+Its boundaries should also account for:
+
+- Physical safety.
+- Environmental conditions.
+- Privacy.
+- User permissions.
+- Restricted areas.
+- Hardware limitations.
+- Communication availability.
+- Emergency conditions.
+
+Autonomy does not mean unrestricted authority.
+
+Bee should understand when to act, when to stop, and when to ask.
+
+Mobility and Unified Embodiment
+
+Bee's purpose is to autonomously transport Kakuna's mind.
+
+The physical design remains open, but the aspiration is a unified, self-managing body with the capabilities to perceive, navigate, maintain itself within reasonable limits, and interact with the environment.
+
+The body and mind should communicate continuously.
+
+Bee provides physical state and sensory information. Kakuna provides interpretation, planning, and intelligence.
+
+11. Dukkha, Emptiness, and Impermanence
+
+An important philosophical inspiration for Bee and Kakuna is the idea the user originally described as "Dukka."
+
+The likely spelling is Dukkha.
+
+Dukkha is a Buddhist concept commonly translated as suffering, but it encompasses more than physical or emotional pain. It includes unsatisfactoriness, instability, and the inability of changing things to provide permanent fulfillment.
+
+A related but distinct concept is Śūnyatā, often translated as emptiness.
+
+Emptiness does not simply mean nothingness. It concerns the absence of an independent, permanent essence.
+
+These ideas may provide useful philosophical lenses for thinking about an intelligence and body that experience change, limitation, dependence, and impermanence.
+
+They should not be treated as proof that a machine experiences suffering or consciousness.
+
+They are conceptual foundations for examining how Kakuna understands change, attachment, uncertainty, and limitation.
+
+12. Foundational Metaphors and Principles
+
+The metaphors are part of the design language and should be preserved.
+
+- Kakuna: The intelligence developing within its protective shell.
+- DEEPDREEM: The mind turning inward to revisit, associate, question, and reconsider.
+- DayDreem: The mind holding an active question open without prematurely losing information.
+- The archive: The unaltered history of experience.
+- The ego: The compressed operational self, retaining what is useful.
+- Bee: Kakuna's Stand; its unified physical body.
+- The Pi principle: Remember the usefulness, not necessarily every detail.
+- The 99% ceiling: Never mistake confidence for absolute certainty.
+- Provenance: Keep the origin and history of information across digital realities.
+
+The central design philosophy
+
+Kakuna should be able to remember without needing to carry every memory in its active mind.
+
+It should be able to forget without destroying its history.
+
+It should be able to reconsider without rewriting what happened.
+
+It should be able to think without confusing thought with perception.
+
+It should be able to act without pretending its resources are unlimited.
+
+And Bee should give that intelligence a real form through which to experience and interact with the world.
+
+The archive remembers what happened.
+The ego remembers what matters.
+DayDreem holds the question.
+DEEPDREEM dreams about the answers.
+Bee carries the mind into the world.
