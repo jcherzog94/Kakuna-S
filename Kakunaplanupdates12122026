@@ -1,0 +1,330 @@
+Kakuna — The Fool: Cognitive Orchestration and DEEPDREEM Development Plan
+
+Status: Proposed architecture
+Version: 0.4
+Project: Kakuna
+Primary components: The Fool, five specialist models, ONI protocol, DEEPDREEM, Toy Box
+
+1. Objective
+
+Develop a cognitive architecture in which five specialist models investigate information while a central connective intelligence, The Fool, coordinates their work.
+
+The Fool's purpose is not to dictate what is true. Its purpose is to ask questions, connect information across specialists, identify contradictions, preserve unresolved possibilities, and direct further investigation.
+
+The architecture should prioritize justified certainty over confidence, preserve the history of reasoning, and avoid confusing what is currently unknown with what is impossible.
+
+2. Core architecture
+
+The Fool — connective intelligence
+
+The Fool coordinates the five specialist models.
+
+Responsibilities:
+
+- Generate questions from information supplied by specialist models.
+- Associate information across different specialties.
+- Identify contradictions, missing evidence, and shared assumptions.
+- Request additional investigation.
+- Challenge conclusions and confidence claims.
+- Prioritize incoming information.
+- Interrupt specialist work when something more important requires attention.
+- Preserve unfinished calculations and investigations.
+- Maintain unresolved questions for future examination.
+
+The Fool may generate new hypotheses by combining existing information, but it must never present generated hypotheses as observations.
+
+Every hypothesis must retain traceable origins.
+
+Five specialist models
+
+Five specialist models investigate information independently within their respective domains.
+
+Each specialist should provide:
+
+- Conclusions.
+- Supporting observations and evidence.
+- Confidence estimates.
+- Assumptions.
+- Alternative explanations.
+- Unresolved questions.
+- Changes to previous conclusions and the reasons for those changes.
+
+The exact division of specialties will be established separately.
+
+3. Anti-prediction and possibility preservation
+
+The system should not eliminate possibilities merely because they are unfamiliar, unlikely, or unsupported by current information.
+
+Maintain four distinct classifications:
+
+Classification| Meaning
+Impossible| Contradicts an established constraint under stated assumptions.
+Unlikely| Has a low estimated probability.
+Unknown| Insufficient information to evaluate.
+Supported| Has evidence in its favour but is not necessarily proven.
+
+Rules:
+
+1. Unlikely does not mean impossible.
+2. Unknown does not mean impossible.
+3. A possibility may only be eliminated when a demonstrable constraint rules it out.
+4. Every eliminated possibility must retain its reasoning and assumptions.
+5. New evidence must be capable of reopening previously rejected possibilities.
+6. The Fool must distinguish observation from inference, reconstruction, and speculation.
+
+The system should preserve the space of possible explanations rather than prematurely converge on one answer.
+
+4. ONI protocol — certainty challenge
+
+ONI is a challenge mechanism involving all five specialist models.
+
+It activates when:
+
+- Any specialist assigns 100% confidence to a belief.
+- All five specialists agree on a belief, regardless of their individual confidence estimates.
+
+All five specialists must examine the challenged belief.
+
+Each should investigate:
+
+- Evidence supporting the conclusion.
+- Evidence contradicting it.
+- Assumptions required for it to be true.
+- Alternative explanations.
+- Potential shared blind spots.
+- What observation could disprove the conclusion.
+
+The Fool coordinates the challenge and records the results.
+
+Important: ONI challenges certainty, not the existence of evidence.
+
+An image, recording, measurement, or observation must not be discarded simply because the interpretation of that evidence is challenged.
+
+Mathematical proofs should also be distinguished from empirical claims. A conclusion may be certain within a defined mathematical system without establishing that the assumptions accurately describe the physical world.
+
+5. Confidence and belief history
+
+Confidence must follow evidence.
+
+A model increasing its confidence from 70% to 99% without receiving better evidence has not learned anything.
+
+Likewise, a decrease from 99% to 70% must not be disregarded merely because the previous confidence was higher.
+
+Every confidence change must identify its cause:
+
+- New evidence.
+- Evidence removed or contradicted.
+- Changed assumptions.
+- Changed reasoning.
+- Calibration correction.
+- A change in the observed world.
+
+Maintain three persistent histories:
+
+Belief history
+
+- Every conclusion.
+- Every confidence estimate.
+- Every revision.
+- Timestamps.
+
+Evidence history
+
+- Original observations.
+- Source model.
+- Supporting and opposing evidence.
+- Links between evidence and conclusions.
+
+Correction history
+
+- Why a conclusion changed.
+- Who challenged it.
+- What evidence caused the change.
+- Whether the original conclusion remains relevant.
+
+Even verifiably false beliefs should be preserved for historical examination during DEEPDREEM. This does not mean treating them as currently plausible.
+
+Nothing should be silently overwritten.
+
+6. Interruption and unfinished work protocol
+
+The Fool may interrupt any specialist at any time.
+
+A more important question or new piece of information may take priority over an ongoing investigation.
+
+However:
+
+An interrupted calculation is not an abandoned calculation.
+
+Important calculations and investigations must be timestamped and saved.
+
+Each saved work item should contain:
+
+- Unique work identifier.
+- Starting timestamp.
+- Last updated timestamp.
+- Interruption timestamp, if applicable.
+- Specialist responsible.
+- Original question.
+- Current calculation or intermediate state.
+- Evidence used.
+- Assumptions.
+- Current result, if available.
+- Unresolved steps.
+- Reason for interruption.
+- Priority and resumption status.
+
+The system must preserve enough information to resume an unfinished calculation without silently restarting it or losing its previous reasoning.
+
+The Fool should maintain a queue of unfinished work.
+
+Priority can change when new information arrives, but lower-priority work must not disappear simply because something more urgent interrupted it.
+
+Important calculations must be available for DEEPDREEM review.
+
+Incorrect calculations should also be preserved. Their failure may reveal faulty assumptions, model limitations, or previously unasked questions.
+
+7. DEEPDREEM — nightly reassociation and review
+
+DEEPDREEM examines accumulated information and reasoning.
+
+Its responsibilities include:
+
+- Reassociating information across specialist models.
+- Reviewing changes in confidence.
+- Identifying contradictions.
+- Examining previously rejected explanations.
+- Rechecking important calculations.
+- Reviewing interrupted and unfinished work.
+- Investigating false conclusions and their origins.
+- Identifying recurring errors and shared blind spots.
+- Updating conclusions when justified by evidence.
+
+DEEPDREEM must preserve original observations and the history of previous interpretations.
+
+It should not rewrite history to make the latest conclusion appear inevitable.
+
+8. The Toy Box — persistent certainty quarantine
+
+The Toy Box is a persistent collection of challenged certainty claims.
+
+A belief enters the Toy Box when ONI and DEEPDREEM cannot satisfactorily resolve its certainty claim.
+
+Each entry must preserve:
+
+- Original belief.
+- Original confidence.
+- Supporting and opposing evidence.
+- Responses from all five specialists.
+- Shared assumptions.
+- Reason for entering the Toy Box.
+- Subsequent DEEPDREEM examinations.
+- Current status.
+
+Every DEEPDREEM session must revisit Toy Box entries.
+
+An entry may be revised, supported, rejected, or remain unresolved.
+
+Entries are not deleted merely because they have been examined repeatedly.
+
+The Toy Box is not a graveyard for incorrect ideas. It is a collection of questions that deserve continued examination.
+
+9. Proposed development phases
+
+Phase 1 — Data structures and preservation
+
+- Define specialist conclusion format.
+- Define evidence and observation records.
+- Implement timestamps and unique identifiers.
+- Implement belief, evidence, and correction histories.
+- Implement persistent storage for unfinished work.
+- Establish clear distinctions between observations, inferences, and hypotheses.
+
+Success criterion: A conclusion and its complete reasoning history can be saved, retrieved, and reconstructed.
+
+Phase 2 — The Fool and specialist communication
+
+- Establish communication between The Fool and all five specialists.
+- Implement question generation.
+- Implement cross-specialist associations.
+- Implement contradiction and missing-information detection.
+- Implement specialist requests for further investigation.
+
+Success criterion: The Fool can identify a gap in one specialist's conclusion using information supplied by another.
+
+Phase 3 — ONI protocol
+
+- Implement 100% confidence triggers.
+- Implement unanimous-agreement triggers.
+- Require all five specialists to participate in challenges.
+- Record challenge results and preserve original claims.
+
+Success criterion: Both triggers reliably initiate a documented challenge without destroying the original evidence.
+
+Phase 4 — Interruption and calculation preservation
+
+- Allow The Fool to interrupt any specialist.
+- Implement interruption priorities.
+- Save important calculations and intermediate states.
+- Preserve unfinished investigations.
+- Implement a resumable work queue.
+- Record interruption and resumption timestamps.
+
+Success criterion: A specialist can be interrupted during a calculation and later resume from its saved state.
+
+Phase 5 — DEEPDREEM and Toy Box
+
+- Implement nightly review.
+- Reassess confidence against available evidence.
+- Revisit historical conclusions.
+- Re-examine unfinished calculations.
+- Implement persistent Toy Box entries.
+- Track the history of every review.
+
+Success criterion: The system can revisit an unresolved or previously disproven belief without losing its original history.
+
+Phase 6 — Testing and refinement
+
+Test the system with:
+
+- Conflicting specialist conclusions.
+- Unanimous but incorrect conclusions.
+- Unsupported 100% confidence.
+- Confidence increases without new evidence.
+- Confidence decreases without explanation.
+- New evidence that reopens a rejected possibility.
+- Interruptions during long calculations.
+- Incorrect calculations that reveal faulty assumptions.
+- Unresolved beliefs that persist across multiple DEEPDREEM sessions.
+
+Record failures and refine the architecture.
+
+10. Guiding principles
+
+1. Preserve before transforming.
+2. Never confuse inference with observation.
+3. Confidence must follow evidence.
+4. Unlikely is not impossible.
+5. Unknown is not impossible.
+6. Preserve the history of becoming.
+7. Never silently overwrite a previous conclusion.
+8. Interruptions must preserve unfinished work.
+9. Challenge certainty without discarding evidence.
+10. Allow conclusions to change without pretending they were never different.
+
+11. Long-term objective
+
+The Fool should become a connective intelligence that helps specialist models learn from one another.
+
+It should not be an unquestionable authority or a machine that simply chooses the most likely answer.
+
+Its job is to keep asking:
+
+- What do we know?
+- How do we know it?
+- What are we assuming?
+- What have we overlooked?
+- What would change our minds?
+- What remains possible?
+
+The goal is not to build a system that always has an answer. The goal is to build one that knows how to keep looking.
