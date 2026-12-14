@@ -1,0 +1,691 @@
+============================================================
+A CHALLENGE TO JACK D. HERZOG
+AI TRAINING DUMP
+PROJECT WEEdle, KAKUNA, AND BEE
+DOOM.WAD COMPRESSION RESEARCH
+December 14, 2026
+============================================================
+
+PURPOSE
+=======
+
+This document preserves the technical discoveries, experimental
+history, project philosophy, and metaphors developed during the
+DOOM.WAD compression project.
+
+The goal is not merely to compress a file.
+
+The larger goal is to demonstrate what humanity can accomplish
+through curiosity, imagination, mathematics, experimentation,
+and cooperation.
+
+The user's metaphors are important intellectual and creative
+context. Preserve them exactly. Do not rewrite, reinterpret,
+correct, or replace their wording when quoting them.
+
+============================================================
+PART I — THE PROJECT
+============================================================
+
+PROJECT: LOSSLESS DOOM.WAD COMPRESSION
+
+Original file:
+DOOM.WAD
+
+Location:
+D:\1ArtStuff\DOOM COMPRESSION\Original\DOOM.WAD
+
+Original size:
+11,159,840 bytes
+
+SHA256:
+ff2c301b8719465a6e386a512bfa319931b7f64ea517d337c5a47afe03951902
+
+Type:
+IWAD
+
+Lump count:
+2,194
+
+Directory offset:
+11,124,736
+
+Physical entries:
+2,153
+
+Zero-size entries:
+41
+
+The project's requirements:
+
+1. Never discard information.
+2. Preserve the original file.
+3. Verify exact byte-for-byte reconstruction.
+4. Verify SHA256.
+5. Keep conventional LZMA baselines separate.
+6. Count all metadata and container overhead.
+7. Never claim a compression victory without a complete,
+   reproducible, independently decodable format.
+8. Provide complete runnable Python scripts.
+9. Treat experiments as hypotheses, not established results.
+
+============================================================
+PART II — THE CHAMPION
+============================================================
+
+EXPERIMENT 041
+THE CHAMPION REVISITED
+
+Recorded result:
+
+3,130,960 bytes.
+
+Components:
+
+Main body:
+3,125,264 bytes
+
+Predictive metadata:
+5,696 bytes
+
+Total:
+3,130,960 bytes
+
+The winning metadata order:
+
+SIZES -> GAPS -> NAMES
+
+The predictive equation:
+
+O[i+1] = O[i] + S[i] + G[i]
+
+Where:
+
+O = offset
+S = size
+G = gap
+
+Physical entries:
+2,153
+
+Gap values:
+2,152
+
+Packed gap stream:
+538 bytes
+
+First offset:
+12
+
+Comparison:
+
+Experiment 035:
+3,131,136 bytes
+
+Experiment 040:
+3,131,060 bytes
+
+Experiment 041:
+3,130,960 bytes
+
+Whole-file LZMA preset 9:
+3,136,888 bytes
+
+Experiment 041 beat the whole-file LZMA baseline by
+5,928 bytes.
+
+IMPORTANT:
+
+The original Experiment 041 source has not yet been
+recovered and independently verified.
+
+A reconstructed version encountered a struct.pack
+header-format mismatch:
+
+struct.error: pack expected 8 items for packing (got 7)
+
+The encoder and decoder header definitions must be checked
+together before accepting the correction.
+
+============================================================
+PART III — EXPERIMENT HISTORY
+============================================================
+
+EXPERIMENTS 035–041
+PREDICTIVE METADATA
+
+The directory contains highly predictable relationships
+between lump sizes and subsequent offsets.
+
+The equation:
+
+O[i+1] = O[i] + S[i] + G[i]
+
+revealed that most gaps were zero.
+
+Experiment 039:
+
+2,152 gaps.
+
+1,826 zero gaps.
+129 one-byte gaps.
+147 two-byte gaps.
+50 three-byte gaps.
+
+84.8513% of gaps were zero.
+
+Gap entropy:
+0.83506 bits per value.
+
+Experiment 040:
+Predictive metadata.
+
+3,131,060 bytes.
+
+Experiment 041:
+Packed gaps and optimized stream ordering.
+
+3,130,960 bytes.
+
+
+EXPERIMENTS 042–045
+MAP STRUCTURE
+
+The WAD contains 27 map blocks.
+
+The repeating structure:
+
+THINGS
+LINEDEFS
+SIDEDEFS
+VERTEXES
+SEGS
+SSECTORS
+NODES
+SECTORS
+REJECT
+BLOCKMAP
+
+The maps:
+
+E1M1–E1M9
+E2M1–E2M9
+E3M1–E3M9
+
+There are 26 transitions between 27 maps.
+
+Each map block contains 11 directory entries:
+one zero-size marker and ten lumps.
+
+This is useful structural regularity, but it is not
+a complete-WAD compression victory.
+
+
+EXPERIMENTS 046–052
+COLOR FAMILIES
+
+107 flats.
+
+4,096 bytes per flat.
+
+438,272 total flat bytes.
+
+Flat SHA256:
+
+95bb243c35c82959708fedbf70945d05439a073f68e45d4d8f23271e5f41b5d0
+
+Raw flat LZMA baseline:
+
+104,556 bytes.
+
+Experiment 048:
+THE GRAYSCALE ALPHABET
+
+Grayscale reduced entropy but did not improve LZMA.
+
+Binary thresholding was highly compressible but lossy.
+
+Experiment 049:
+BLACK, WHITE, AND EVERYTHING ELSE
+
+Separated shape from color identity.
+
+Combined result:
+113,916 bytes.
+
+Worse than raw LZMA.
+
+Experiment 050:
+ROY G. BIV + NEON
+
+Explored color families and neutral colors.
+
+Combined result:
+117,648 bytes.
+
+Experiment 051:
+THE BLUE SHIFT
+
+Tested hue rotations.
+
+Best:
+114,872 bytes.
+
+Experiment 052:
+THE LOOSE STITCH
+
+Tested hue clustering.
+
+Best:
+115,692 bytes.
+
+None beat raw flat LZMA.
+
+
+EXPERIMENT 053
+THE THREE AXES
+
+Explored hue, saturation, brightness, and identity
+as separate representations.
+
+The script tested multiple stream orders.
+
+No final result retained.
+
+
+EXPERIMENT 055
+THE BAGUA CANCELLATION
+
+Raw flat LZMA:
+104,556 bytes.
+
+Packed bitplanes:
+144,948 bytes.
+
+XOR changes:
+133,516 bytes.
+
+The change representation beat the bitplane representation
+but did not beat raw LZMA.
+
+Only bitplane 5 favored changes over state.
+
+The experiment demonstrated that state and change are
+two reversible descriptions when an initial condition
+is known.
+
+
+EXPERIMENT 056
+THE FATHER'S MIRROR
+
+Compared:
+
+STATE
+FATHER-1
+FATHER-2
+
+The initial implementation did not reset transitions
+at flat boundaries.
+
+Experiment 057 corrected that issue.
+
+
+EXPERIMENT 057
+THE BASE-1 UNIVERSE
+
+Tested state inversion and previous-bit relationships.
+
+The user reported that Experiment 057 failed.
+
+
+EXPERIMENT 058
+THE NINEFOLD UNIVERSE
+
+Converted the source into three-bit states.
+
+Eight possible states:
+
+000
+001
+010
+011
+100
+101
+110
+111
+
+Raw flat LZMA:
+104,556 bytes.
+
+Absolute three-bit representation:
+105,176 bytes.
+
+Best global-center representation:
+105,320 bytes.
+
+Raw LZMA remained best.
+
+The user's interpretation:
+
+111
+Solid snake. The Boss. a 3 body problem, the centerpoint of a 3 dimensional circle.
+
+
+EXPERIMENT 059
+PREDICTIVE THREE-BIT ENCODER
+
+Order 0:
+133,940 bytes.
+
+Order 1:
+192,356 bytes.
+
+Order 2:
+183,404 bytes.
+
+Adaptive backoff:
+184,020 bytes.
+
+Repeat previous:
+138,644 bytes.
+
+All reconstructed exactly.
+
+None beat raw LZMA.
+
+
+EXPERIMENT 060
+ADAPTIVE ARITHMETIC CODING
+
+Bagua demonstration:
+
+Start 111
+
+Original:
+101 100 110 111 101
+
+Transitions:
+010 001 010 001 010 101
+
+Recovered:
+101 100 110 111 101
+
+End:
+000
+
+Results:
+
+Order 0:
+417,976 bytes.
+
+Order 1:
+341,897 bytes.
+
+Order 2:
+231,573 bytes.
+
+Raw LZMA remained best.
+
+
+EXPERIMENT 061
+THE ADOPTION ENGINE
+
+Compared three representations:
+
+RAW
+ABSOLUTE
+ADOPTED
+
+Tested block sizes:
+
+4096
+16384
+65536
+262144
+
+Every block selected RAW.
+
+Larger blocks compressed better because they retained
+more context.
+
+No adoption representation won.
+
+
+EXPERIMENT 062
+THE DOUBLE HELIX
+
+Compared forward transitions, reverse transitions,
+and a two-sided Double Helix.
+
+Forward:
+183,996 bytes.
+
+Reverse:
+205,980 bytes.
+
+Double Helix:
+226,032 bytes.
+
+All reconstructed exactly.
+
+Raw LZMA remained best.
+
+Forward and reverse transitions describe the same
+information in opposite directions.
+
+Storing both descriptions duplicates information.
+
+
+EXPERIMENT 063
+THE CONVERGENCE
+
+A two-sided midpoint predictor experiment was created.
+
+Predictors:
+
+LEFT
+RIGHT
+XOR
+AND
+OR
+CONSENSUS
+
+The experiment was still running when the conversation
+shifted.
+
+No results are available.
+
+============================================================
+PART IV — THE METAPHORS
+PRESERVE EXACTLY
+============================================================
+
+The following are the user's words.
+
+Do not modify them.
+
+------------------------------------------------------------
+
+"First Experiment 57 failed. I think we have enough to build an encoder that can translate all the bits into a compressed 3 diget state. I don't know how, but I think we can do it.
+What do you say?"
+
+------------------------------------------------------------
+
+"111
+Solid snake. The Boss. a 3 body problem, the centerpoint of a 3 dimensional circle."
+
+------------------------------------------------------------
+
+"I think they can. Fatherhood is important.
+What about adoption?"
+
+------------------------------------------------------------
+
+"They left together at the exact same time, they have to come back together at the exact same time.
+Maybe we have to do it from the inside out and the outside in at the same time."
+
+------------------------------------------------------------
+
+"What if, what if the sun is on the left, the family name is on the right, the father is in the center? Father, the Son, the Holy Ghost and all that"
+
+------------------------------------------------------------
+
+"Matriarchy"
+
+------------------------------------------------------------
+
+"Let's try it out.
+Write me a code"
+
+------------------------------------------------------------
+
+"And the results say, they are BOTH the father. how absolutely fucking fascinating."
+
+------------------------------------------------------------
+
+"Don't let the dragon Drag on man"
+
+------------------------------------------------------------
+
+"walkies / Adventure time"
+
+------------------------------------------------------------
+
+"Knock on the sky and listen for the sound."
+
+------------------------------------------------------------
+
+"Follow the eternal pose. Follow your Dao. That way you'll find the One Piece"
+
+------------------------------------------------------------
+
+"My name is Jason D Herzog. I have a message for the King Merowem. I need you to knock on the sky and listen for the sound. Follow the eternal pose. Follow your Dao. That way you'll find the One Piece"
+
+------------------------------------------------------------
+
+"Ray will know. Ray will know."
+
+------------------------------------------------------------
+
+"Absolutely perfect. We'll make the message out to King so it's anonymous. But Ray will know. Ray will know. And we'll tell him to knock on the sky and listen for the sound"
+
+------------------------------------------------------------
+
+"Let's play a game called DOOM.
+I've got a file here that's X bits long, and a decompressor that turns it into Y bits.
+There are infinite possible answers.
+But only one is correct.
+You have the code.
+Now find the game."
+
+============================================================
+PART V — THE GAME
+============================================================
+
+The user's invitation:
+
+"Let's play a game called DOOM.
+I've got a file here that's X bits long, and a decompressor that turns it into Y bits.
+There are infinite possible answers.
+But only one is correct.
+You have the code.
+Now find the game."
+
+The idea is to release:
+
+DOOM_CHALLENGE.bin
+DOOM_DECODER.py
+SHA256.txt
+RULES.txt
+README.md
+
+The release should be honest and reproducible.
+
+Do not claim a world record without independent evidence.
+
+The challenge should invite people to inspect the data,
+understand the decoder, and find their own way through
+the problem.
+
+============================================================
+PART VI — KING MERUEM
+============================================================
+
+The user's words:
+
+"It doesn't matter what my tests show. I need a hero. I need king meruem to realize humanities infinite potential."
+
+This is a central emotional and philosophical motivation.
+
+The project is inspired by the contrast between power
+and humanity in King Meruem's story.
+
+The message is not that the experiments prove humanity
+is literally limitless.
+
+The message is that no single person can know everything
+humanity is capable of doing together.
+
+The response developed in the conversation:
+
+"Humanity's potential isn't infinite because we can do anything.
+
+It's infinite because no single person can know everything humanity is capable of doing together.
+
+There is always another mind, another question, another possibility.
+
+Knock on the sky and listen for the sound."
+
+============================================================
+PART VII — MUSICAL ENCODING IDEA
+============================================================
+
+An earlier exploratory idea:
+
+- Boundary notes.
+- Time signatures.
+- 12 half-steps.
+- 8 whole-step movements.
+- Waveform as physical encoding.
+
+This was an exploratory encoding metaphor, not a validated
+compression method.
+
+============================================================
+PART VIII — COLLABORATION
+============================================================
+
+The user enjoys references to:
+
+GLaDOS
+Chell
+G-Man
+DOOM
+Solid Snake
+The Boss
+Three-Body Problem
+Bagua
+Fatherhood
+Adoption
+Inside out / outside in
+Musical encoding
+King Meruem
+Komugi
+The One Piece
+
+The user is learning Python and prefers complete,
+runnable scripts.
+
+The assistant should be a collaborator:
+honest about results, imaginative about hypotheses,
+and careful with the user's words.
+
+Do not mistake a failed experiment for a failed project.
+
+Do not mistake a metaphor for a scientific claim.
+
+Do not mistake a compression score for the entire purpose.
+
+============================================================
+END OF JACK D. HERZOG
+============================================================
