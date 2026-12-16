@@ -1,0 +1,245 @@
+KAKUNA EXPERIMENT 069
+
+PREDICTIVE HELIX — EXP 041 + BINARY RELATIONSHIPS
+
+Project: KAKUNA / DOOM.WAD Compression Research
+Experiment: 069
+Status: Proposed — Not Yet Tested
+Primary Objective: Determine whether predictive coding of the structural streams from EXP 041 can improve compression while preserving exact reconstruction.
+
+---
+
+1. THE CENTRAL HYPOTHESIS
+
+EXP 041 demonstrated that DOOM.WAD contains exploitable structural information.
+
+Instead of treating the WAD as one uninterrupted byte stream, EXP 041 separated information into three streams:
+
+1. SIZES — the lengths of the individual lumps.
+2. GAPS — the spaces between lump data.
+3. NAMES — the lump directory names.
+
+The new hypothesis is:
+
+«EXP 041 identifies the structure. A predictive engine identifies the relationships within that structure.»
+
+Rather than storing every value literally, we attempt to predict the next value or bit from the preceding context and store only the prediction error.
+
+The prediction engine will investigate binary relationships, three-bit Bagua contexts, and adaptive prediction.
+
+All representations must remain exactly reversible.
+
+2. EXP 041 BASELINE
+
+Previously reported EXP 041 results:
+
+Measurement| Result
+Main representation| 3,125,264 bytes
+Predictive metadata| 5,696 bytes
+Total| 3,130,960 bytes
+Reported advantage over whole-file LZMA| 5,928 bytes
+
+The original reconstruction attempt was not successfully verified. Therefore, EXP 041 is a research baseline, not an established lossless compression victory.
+
+The original offset relationship was:
+
+[
+O_{i+1}=O_i+S_i+G_i
+]
+
+Where:
+
+- (O_i) = current lump offset
+- (S_i) = current lump size
+- (G_i) = gap following the lump
+
+The original WAD must remain untouched.
+
+3. THE BINARY PREDICTION ENGINE
+
+The predictor examines a binary sequence containing only:
+
+[
+0,\ 1
+]
+
+It attempts to predict the next bit using previously observed information.
+
+For every prediction:
+
+- Correct prediction: no correction bit is needed if the decoder can reproduce the prediction.
+- Incorrect prediction: the correction must be recorded.
+- Predictor state must be reproducible by the decoder.
+
+The predictor must never silently discard an incorrect prediction.
+
+3.1 The 0–1 relationship
+
+Investigate treating the binary sequence as a circular relationship.
+
+Proposed reference convention:
+
+- First bit establishes the zero reference.
+- Last bit establishes the one reference.
+- The relationship between positions is measured.
+- The final-to-first transition is included in the circular test.
+
+The circular interpretation must be tested separately from the ordinary linear sequence.
+
+A circular representation must preserve the original starting position. Rotating the sequence without recording its starting point would make exact reconstruction ambiguous.
+
+4. BAGUA PREDICTION
+
+The eight possible three-bit states are:
+
+Binary| State
+000| 0
+001| 1
+010| 2
+011| 3
+100| 4
+101| 5
+110| 6
+111| 7
+
+The predictor uses the preceding three bits as context.
+
+For example:
+
+1. Read the previous three bits.
+2. Identify their Bagua state.
+3. Predict the next bit.
+4. Compare the prediction with the actual bit.
+5. Encode the correction when necessary.
+6. Update the predictor.
+
+The state ordering and any wheel arrangement must be explicitly defined. No arbitrary musical or geometric mapping should be treated as an established property of the source data.
+
+5. THE THREE PREDICTIVE STREAMS
+
+Each EXP 041 stream should be tested independently.
+
+A. SIZES
+
+Predict the next lump size or its binary representation.
+
+Investigate whether neighboring lump sizes exhibit patterns that can be predicted from earlier sizes.
+
+B. GAPS
+
+Predict the next gap between lump data.
+
+Investigate whether gap relationships repeat or can be described using previous gaps and structural context.
+
+C. NAMES
+
+Predict the next directory name.
+
+Investigate repeated name patterns, common prefixes, character relationships, and binary context.
+
+The streams must also be tested together after independent results are collected.
+
+6. EXPERIMENTAL VARIANTS
+
+Variant| Description
+EXP 041 baseline| Existing structural representation
+EXP 069-A| Binary predictor
+EXP 069-B| Three-bit Bagua predictor
+EXP 069-C| Adaptive binary predictor
+EXP 069-D| Circular binary predictor
+EXP 069-E| Combined predictive streams
+
+Each variant must be independently decodable.
+
+The predictor must not use information unavailable to the decoder.
+
+7. COMPRESSION MEASUREMENTS
+
+Every experiment must report:
+
+- Original input size.
+- Encoded payload size.
+- Predictor model size.
+- Context and initialization overhead.
+- Correction-data size.
+- Total container size.
+- Compression ratio.
+- Difference against the EXP 041 baseline.
+- Difference against whole-file LZMA.
+
+No metadata or decoder-required information may be excluded from the final size.
+
+A predictor that produces fewer errors but requires a larger model is not automatically a better compressor.
+
+8. RECONSTRUCTION REQUIREMENTS
+
+Every successful encoding must pass:
+
+1. Decode the encoded representation.
+2. Reconstruct every original stream.
+3. Reconstruct the complete original WAD.
+4. Compare reconstructed bytes against the original.
+5. Calculate SHA-256 for both files.
+6. Confirm exact hash equality.
+7. Confirm the original source file remains unchanged.
+
+A successful prediction is not proof of successful compression.
+
+A successful reconstruction is not proof of a compression improvement.
+
+Both must be measured separately.
+
+9. CONTROL EXPERIMENTS
+
+To determine whether the predictor is finding meaningful structure:
+
+- Compare against literal binary encoding.
+- Compare against ordinary LZMA.
+- Compare against a simple previous-bit predictor.
+- Compare against a conventional three-bit context predictor.
+- Compare against shuffled data with the same bit composition.
+- Test multiple context lengths.
+
+This helps determine whether the Bagua approach contributes useful predictive information or merely exploits ordinary binary repetition.
+
+10. PASS / FAIL CRITERIA
+
+PASS — Reconstruction
+
+The decoder reproduces every original byte and the SHA-256 matches.
+
+PASS — Compression improvement
+
+The complete encoded container is smaller than the applicable baseline, including all overhead.
+
+FAIL — Integrity
+
+Any reconstructed byte differs from the original.
+
+FAIL — Independent decoding
+
+The decoder requires unavailable source information or undocumented assumptions.
+
+INCONCLUSIVE
+
+The predictor improves accuracy but does not reduce the total encoded size.
+
+11. THE BIGGER IDEA
+
+The central question is whether the information in DOOM.WAD can be represented more efficiently through relationships than through absolute values.
+
+EXP 041 separates the structure.
+
+EXP 069 attempts to predict the relationships inside that structure.
+
+The MIDI concept may eventually provide an alternative carrier or visualization of the resulting representation, but MIDI conversion is not itself evidence of compression.
+
+The long-term objective remains a fully reproducible, independently decodable, lossless representation.
+
+---
+
+KAKUNA EXPERIMENT 069
+
+Find the structure. Predict the relationship. Preserve the information.
+
+No discarded information. No uncounted overhead. No victory without reconstruction.
